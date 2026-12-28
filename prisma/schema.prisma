@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Resume {
+  id        String   @id @default(cuid())
+  fileName  String
+  content   String
+  score     Int?
+  feedback  Json?
+  createdAt DateTime @default(now())
+}
